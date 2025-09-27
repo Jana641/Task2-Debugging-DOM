@@ -1,0 +1,26 @@
+<button id="button">Click Me</button>
+<script> 
+ const button = document.getElementById('button');
+ button.addEventListener('click', ()=>{
+  button.disabled = true;
+  alert("Hello from Najahak!"); 
+  console.log(getJson());
+    setTimeout(() => {
+        button.disabled = false;
+        button.textContent = 'Click Me';
+    }, 1000);
+    });
+
+function getJson(){
+  const data = {
+    message : "Hello from Najahak!",
+    timestamp: new Date().toISOString(),
+    buttonState: button.disabled ? "disabled" : "enabled"
+  };
+  return JSON.stringify(data, null, 2);
+}
+
+
+console.log(getJson());
+
+</script>
